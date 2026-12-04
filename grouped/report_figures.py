@@ -9,7 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import dates, ticker
+from matplotlib import ticker
 from matplotlib.text import Text
 import numpy as np
 import pandas as pd
@@ -107,7 +107,7 @@ def grouped_bars(ax, names, series, colors, *, digits=3, maximum=1.08, label=Non
     ax.grid(axis="y", color=FAINT)
 
 
-def figure_inputs(results, repository):
+def figure_inputs(results):
     manifest = pd.read_csv(results / "split.csv")
     summary = pd.read_csv(results / "summary.csv")
     metrics = []
@@ -149,9 +149,7 @@ def figure_inputs(results, repository):
             )
             aggregate += observed_matrix
         np.testing.assert_array_equal(aggregate.sum(axis=1), [798, 759])
-    study = pd.read_csv(repository / "data/split.csv")
-    assert len(study) == 271
-    return manifest, summary, metrics, predictions, study
+    return manifest, summary, metrics, predictions
 
 
 def datasets(out, manifest):
@@ -603,101 +601,6 @@ def localization(out, results):
     export(fig, out, "11_localization_overlap")
 
 
-def audit_figures(out, evidence, study):
-    headers = pd.read_json(evidence / "camera_headers.json")
-    original = study.merge(headers[["path", "time"]], on="path", validate="one_to_one")
-    assert len(original) == 271
-    times = pd.to_datetime(original.time, format="%Y:%m:%d %H:%M:%S")
-    fig, ax = plt.subplots(figsize=(11, 3.8), layout="constrained")
-    title(
-        fig,
-        "Original lab images by acquisition time",
-        "271 original images · EXIF camera clock on 6 October 2021",
-    )
-    for role, color, mark in zip(
-        ("train", "val", "test"), ("#6d859e", "#087f80", "#b16220"), ("|", "x", "o")
-    ):
-        mask = original.split.eq(role)
-        ax.scatter(
-            times[mask],
-            original.loc[mask, "label"]
-            + {"train": -0.15, "val": 0, "test": 0.15}[role],
-            s=37,
-            color=color,
-            marker=mark,
-            label={"train": "Train", "val": "Validation", "test": "Test"}[role],
-        )
-    ax.xaxis.set_major_formatter(dates.DateFormatter("%H:%M"))
-    ax.set(
-        ylim=(-0.4, 1.7),
-        yticks=[0, 1],
-        yticklabels=["Normal", "Defective"],
-        xlabel="EXIF time (camera clock)",
-    )
-    ax.legend(loc="upper center", ncol=3, frameon=False)
-    ax.grid(axis="x", color=FAINT)
-    export(fig, out, "12_original_split_capture_timeline")
-
-    ext = pd.read_csv(evidence / "external_predictions.csv")
-    assert len(ext) == N_IMAGES
-    fig, axes = plt.subplots(1, 2, figsize=(8.3, 5.4), layout="constrained")
-    title(
-        fig,
-        "Original lab models on external images",
-        "Existing checkpoints applied directly to all 1,557 Kaggle images",
-    )
-    for ax, arch in zip(axes, ("resnet50", "mobilenet_v3_small")):
-        counts = confusion_matrix(ext.label, ext[arch].gt(0.5), labels=[0, 1])
-        rate = counts / counts.sum(axis=1, keepdims=True)
-        im = ax.imshow(rate, cmap="Blues", vmin=0, vmax=1)
-        for row in range(2):
-            for col in range(2):
-                ax.text(
-                    col,
-                    row,
-                    f"{counts[row, col]:,}\n{rate[row, col]:.1%}",
-                    ha="center",
-                    va="center",
-                    color="white" if rate[row, col] > 0.58 else INK,
-                )
-        ax.set(
-            title=MODELS[arch],
-            xlabel="Predicted label",
-            ylabel="Actual label",
-            xticks=range(2),
-            xticklabels=["Normal", "Defective"],
-            yticks=range(2),
-            yticklabels=["Normal", "Defective"],
-        )
-    fig.colorbar(im, ax=axes, shrink=0.7, label="Share of actual class")
-    export(fig, out, "13_original_models_external_test")
-
-    pilot = pd.read_csv(evidence / "mobile_pilot_results.csv")
-    by_fold = pilot.pivot_table(
-        index="fold", columns="mode", values="macro_f1"
-    ).sort_index()
-    fig, ax = plt.subplots(figsize=(10.4, 5.4), layout="constrained")
-    title(
-        fig,
-        "MobileNetV3-Small training-data pilot",
-        "Kaggle-only adaptation · four held-out folds · each displayed value averages three seeds",
-    )
-    grouped_bars(
-        ax,
-        [f"Fold {int(i) + 1}" for i in by_fold.index],
-        {
-            "Original lab head": by_fold.old,
-            "188 training images": by_fold.small,
-            "755–802 training images": by_fold.full,
-        },
-        ["#73849b", "#087f80", "#4a56a6"],
-        label="Macro-F1",
-        maximum=1.22,
-    )
-    ax.legend(loc="upper center", ncol=3, frameon=False, fontsize=9)
-    export(fig, out, "14_external_training_pilot")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
@@ -707,9 +610,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     results = grouped / "results"
     setup()
-    manifest, summary, metrics, predictions, original = figure_inputs(
-        results, grouped.parent
-    )
+    manifest, summary, metrics, predictions = figure_inputs(results)
     datasets(output, manifest)
     references_and_ablation(output, results, summary)
     folds_and_seeds(output, metrics)
@@ -717,7 +618,6 @@ def main():
     tradeoffs_and_curves(output, summary, predictions)
     stress_and_efficiency(output, results)
     localization(output, results)
-    audit_figures(output, grouped / "report" / "evidence", original)
     for model in MODELS:
         shutil.copyfile(
             results / model / "gradcam.png", output / f"15_gradcam_{model}.png"
