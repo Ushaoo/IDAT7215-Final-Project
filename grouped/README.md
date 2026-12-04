@@ -2,6 +2,8 @@
 
 This directory contains the November 26 experimental results and reproduction instructions for IDAT7215 Group 6, Topic 4. The task is image-level defect classification. Label 1 means defective and label 0 means non-defective.
 
+[Report figure index](report/README.md) · [Ready-to-use figures](report/figures/) · [Seed-42 confusion counts and curve metrics](report/figures/figure_values_seed42.csv)
+
 ## What was reproduced
 
 The upstream [AM3d repository](https://github.com/mahsan2/AM3d/tree/dd1025d7180d91f1128c95817b4d3dd268626b1e) contains 413 files. All 413 Git blob hashes match our starting main commit `8902bcc`, which adds the group's split.csv. The first evaluation used the five team branches M2 `8378f83`, M3 `fd8e55d`, M4 `fffb74c`, M5 `3914906` and M8 `532834e`. Their source history is included in this experimental branch.

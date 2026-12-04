@@ -109,7 +109,7 @@ def annotate_summaries(output, panels):
         ylim=(0, 13), yticks=range(0, 14, 2), ylabel="Cases meeting the overlap rule"
     )
     ax.set_title(
-        "Defect localization scored by Codex\n13 assessable cases of 20 paired images"
+        "Grad-CAM overlap with visible defects\n13 assessable cases of 20 paired images"
     )
     ax.legend(loc="upper left", frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
