@@ -44,7 +44,7 @@ def read_split(split_csv, data_root, split="test", verify_hashes=True):
 
 
 def select_rows(rows, predictions, count, seed, defect_only=True):
-    """Prefer misclassified cases, then deterministically fill a balanced sample."""
+
     import random
 
     eligible = [row for row in rows if not defect_only or row["label"] == 1]

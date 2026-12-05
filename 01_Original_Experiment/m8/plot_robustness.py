@@ -1,16 +1,16 @@
-# -*- coding: utf-8 -*-
-"""plot_robustness.py — PPT page-11 "robustness curve" draft figure (M8).
 
-Reads data/robustness_results_all_models.csv (M2) and produces a 1x3
-small-multiple line chart: Gaussian noise / motion blur / brightness, each
-plotting Macro-F1 vs perturbation level for all four models.
 
-Style matches plot_data_card.py and the group model palette.
 
-Usage:
-    python plot_robustness.py [--csv data/robustness_results_all_models.csv]
-                              [--out figures/p11_robustness.png]
-"""
+
+
+
+
+
+
+
+
+
+
 import argparse
 import csv
 import sys
@@ -34,8 +34,8 @@ MODEL_COLORS = {
     "MobileNetV3-Small": "#eda100",
 }
 
-# (perturbation type, panel title, [(x label, value-string-or-None)]).
-# value None = the shared "baseline" (clean) point.
+
+
 PANELS = [
     ("gaussian_noise", "Gaussian noise (σ)",
      [("0", None), ("0.05", "0.05"), ("0.1", "0.1"), ("0.2", "0.2")]),

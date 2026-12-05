@@ -62,7 +62,7 @@ def slug(value):
 
 
 def blind_identifier():
-    """Return an opaque identifier that cannot be recomputed from public inputs."""
+
     return secrets.token_hex(6).upper()
 
 

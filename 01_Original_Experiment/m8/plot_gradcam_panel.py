@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
-"""plot_gradcam_panel.py — PPT page-12 Grad-CAM panel grid (M8).
 
-Places 8 blind-review heatmaps (2 per model: one judged "covers the defect",
-one judged "does not") into a 4x2 grid. Panels are copied verbatim from
-M5's blind bundle, so nothing is re-rendered and the blind-review verdicts
-stay attached to exactly the images the reviewers saw.
 
-Selections come from m5_results/results/per_image_votes.csv (majority vote of
-M1/M5/M8); localization rates come from blind_review_stats.csv.
 
-Usage:
-    python m8/plot_gradcam_panel.py [--panel-dir m8/panels] [--results-dir m8/results]
-                                 [--out figures/p12_gradcam_grid.png]
-"""
+
+
+
+
+
+
+
+
+
+
+
+
 import argparse
 import csv
 import sys
@@ -38,7 +38,7 @@ MODEL_COLORS = {
     "MobileNetV3-Small": "#eda100",
 }
 
-# Chosen in step 3.2 (strongest blind-review agreement available per model).
+
 SELECTION = {
     "VGG16":              {"success": "4F9AEAB48B04", "failure": "076BC3EBDE74"},
     "MobileNetV2":        {"success": "0F497B417C70", "failure": "3F58DD1BF702"},

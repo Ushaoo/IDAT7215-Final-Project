@@ -16,7 +16,7 @@ from m4.models import CLASSES, IMAGE_SIZE, WEIGHTS, DefectClassifier, load_check
 
 
 def metrics(labels, predictions):
-    # Matrix orientation: true labels are rows, predictions are columns.
+
     matrix = torch.bincount(2 * labels + predictions, minlength=4).reshape(2, 2).tolist()
     (tn, fp), (fn, tp) = matrix
     denominator = math.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
@@ -166,7 +166,7 @@ def run(args):
     model.head.load_state_dict(best_head["state_dict"])
     full_path = output / "best_full.pt"
     save_checkpoint(full_path, model, {**metadata, "selected_epoch": best_head["selected_epoch"]}, full=True)
-    # Evaluate the actual reloadable artifact rather than the last training epoch.
+
     model, selected = load_checkpoint(full_path, device)
     validation, _ = score(model, loaders["val"], device, loss_fn)
     test, predictions = score(model, loaders["test"], device, loss_fn)

@@ -137,7 +137,7 @@ def build_data_card(rows: list[dict], data_root: Path, seed: int, ratios: tuple[
             with Image.open(data_root / row["path"]) as image:
                 widths.append(image.width)
                 heights.append(image.height)
-        except Exception as exc:  # surfaced in card rather than silently dropped
+        except Exception as exc:
             unreadable.append({"path": row["path"], "error": str(exc)})
     split_table = {
         split: {

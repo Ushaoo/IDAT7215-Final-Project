@@ -1,4 +1,4 @@
-"""Verify the two archives and prepare a deterministic RGB resize cache."""
+
 
 import argparse
 import csv
@@ -43,7 +43,7 @@ def split_role(row, fold):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Verify the two archives and prepare a deterministic RGB resize cache.')
     parser.add_argument("data", type=Path)
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)

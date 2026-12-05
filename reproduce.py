@@ -1,4 +1,4 @@
-"""Run the comparison and report workflows from the packaged source folder."""
+
 
 import argparse
 import os
@@ -55,7 +55,7 @@ def grouped_train(data, cache, out, device):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description='Run the comparison and report workflows from the packaged source folder.')
     modes = p.add_subparsers(dest="mode", required=True)
     modes.add_parser("original-review").add_argument("output", type=Path)
     figures = modes.add_parser("grouped-figures")

@@ -3,7 +3,7 @@ from torch.nn import functional as F
 
 
 class GradCAM:
-    """Compute normalized Grad-CAM maps for a PyTorch classification model."""
+
 
     def __init__(self, model, target_layer):
         self.model = model
@@ -14,8 +14,8 @@ class GradCAM:
     def _capture_activations(self, _module, _inputs, output):
         if not isinstance(output, torch.Tensor) or output.ndim != 4:
             raise ValueError("Grad-CAM target layer must output a BxCxHxW tensor")
-        # Keep a pre-activation copy. A tensor hook avoids the view + in-place ReLU
-        # conflict triggered by module backward hooks in VGG16.
+
+
         self.activations = output.clone()
         output.register_hook(self._capture_gradients)
 

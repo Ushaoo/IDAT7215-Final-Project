@@ -64,12 +64,12 @@ class DefectClassifier(nn.Module):
         return self.pool(self.backbone(images))
 
     def forward(self, images):
-        # Keep this forward differentiable so a Grad-CAM consumer can hook the backbone.
+
         return self.head(self.features(images))
 
 
 def load_checkpoint(path, device="cpu", weights_dir=None):
-    """Return an eval-mode model and metadata from a full or head-only checkpoint."""
+
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     if checkpoint["format"] not in ("m4-full-v1", "m4-head-v1") or tuple(checkpoint["classes"]) != CLASSES:
         raise ValueError("Unsupported M4 checkpoint format or class order")

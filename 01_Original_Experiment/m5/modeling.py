@@ -32,12 +32,12 @@ def image_transform():
 def _safe_torch_load(path, **kwargs):
     try:
         return torch.load(path, weights_only=True, **kwargs)
-    except TypeError:  # pragma: no cover - compatibility with old PyTorch
+    except TypeError:
         return torch.load(path, **kwargs)
 
 
 class DefectClassifier(nn.Module):
-    """Reconstruct the frozen-backbone architecture shared by M3 and M4."""
+
 
     def __init__(self, architecture, pretrained=False, weights_dir=None):
         super().__init__()
@@ -80,7 +80,7 @@ class DefectClassifier(nn.Module):
 
 
 def load_checkpoint(path, device="cpu", weights_dir=None):
-    """Load an M3/M4 full or head-only checkpoint and return model plus metadata."""
+
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(path)
@@ -107,7 +107,7 @@ def load_checkpoint(path, device="cpu", weights_dir=None):
 
 
 def default_target_layer(model, architecture):
-    """Return the target layer recommended by the M3/M4 model owners."""
+
     if architecture == "vgg16":
         return model.backbone[28]
     if architecture in {"mobilenet_v2", "resnet50", "mobilenet_v3_small"}:
@@ -116,7 +116,7 @@ def default_target_layer(model, architecture):
 
 
 def resolve_target_layer(model, path):
-    """Resolve a dotted module path such as ``backbone.28``."""
+
     module = model
     for part in path.split("."):
         if not part:

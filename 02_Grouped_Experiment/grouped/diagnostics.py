@@ -1,4 +1,4 @@
-"""Stress-test seed 42 on held-out groups and generate out-of-fold Grad-CAM panels."""
+
 
 import argparse
 import csv
@@ -174,7 +174,7 @@ def main(weights, cache, out, device):
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description='Stress-test seed 42 on held-out groups and generate out-of-fold Grad-CAM panels.')
     for key in ("weights", "cache", "output"):
         p.add_argument(key, type=Path)
     p.add_argument("--device", default="cpu")

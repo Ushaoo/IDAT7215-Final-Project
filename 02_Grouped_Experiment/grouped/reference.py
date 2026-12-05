@@ -1,4 +1,4 @@
-"""Study Three reference-style split and matched Kaggle-only grouped controls."""
+
 
 import argparse
 import csv
@@ -11,7 +11,7 @@ from grouped.train import train_one, metrics
 
 
 def holdout(indices, fraction):
-    # sklearn ShuffleSplit: ceil(n*fraction) test rows from the leading permutation.
+
     order = np.random.RandomState(42).permutation(len(indices))
     count = int(np.ceil(len(indices) * fraction))
     return indices[order[count:]], indices[order[:count]]
@@ -77,7 +77,7 @@ def run(cache, out):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Study Three reference-style split and matched Kaggle-only grouped controls.')
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)
     a = parser.parse_args()

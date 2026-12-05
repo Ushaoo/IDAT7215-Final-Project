@@ -1,4 +1,4 @@
-"""Fetch only the public AMdataset images listed by the group's split."""
+
 import argparse
 import csv
 import hashlib
@@ -28,7 +28,7 @@ def fetch(row, root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Fetch only the public AMdataset images listed by the group's split.")
     parser.add_argument("--split", type=Path, default=Path("data/split.csv"))
     parser.add_argument("--data-root", type=Path, required=True)
     args = parser.parse_args()

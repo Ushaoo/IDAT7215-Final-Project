@@ -1,16 +1,16 @@
-# -*- coding: utf-8 -*-
-"""plot_efficiency.py — PPT page-10 "efficiency comparison" draft figure (M8).
 
-Reads data/efficiency_cpu.csv (M2's unified CPU benchmark) and produces a
-1x3 small-multiple bar chart: parameters / CPU latency / checkpoint size.
 
-Style follows plot_data_card.py (same SURFACE/INK/MUTED/GRID tokens) and the
-group model palette agreed in blind_review/README.md.
 
-Usage:
-    python plot_efficiency.py [--csv data/efficiency_cpu.csv]
-                              [--out figures/p10_efficiency.png]
-"""
+
+
+
+
+
+
+
+
+
+
 import argparse
 import csv
 import sys
@@ -20,7 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ---- design tokens (shared with plot_data_card.py) ----
+
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"
 INK_2 = "#52514e"

@@ -1,4 +1,4 @@
-"""Adapted from M4: resumable, SHA256-verified download of the fixed manifest."""
+
 import argparse
 import csv
 import hashlib
@@ -51,7 +51,7 @@ def fetch(row, root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Adapted from M4: resumable, SHA256-verified download of the fixed manifest.')
     parser.add_argument("--split", type=Path, default=Path("data/split.csv"))
     parser.add_argument("--data-root", type=Path, required=True)
     args = parser.parse_args()

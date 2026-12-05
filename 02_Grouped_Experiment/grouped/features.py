@@ -1,4 +1,4 @@
-"""Cache original pooling and global pooling from exactly the same ImageNet feature map."""
+
 
 import argparse
 import hashlib
@@ -13,7 +13,7 @@ from grouped.protocol import ARCHS
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Cache original pooling and global pooling from exactly the same ImageNet feature map.')
     parser.add_argument("weights", type=Path)
     parser.add_argument("cache", type=Path)
     parser.add_argument("--device", default="cpu")

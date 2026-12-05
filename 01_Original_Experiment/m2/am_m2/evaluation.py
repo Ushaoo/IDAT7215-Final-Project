@@ -13,8 +13,8 @@ from .models import parameter_count
 
 
 def imagenet_transform(image_size: int = 224, perturbation=None):
-    # Apply corruption at the actual model-input resolution. Applying a 5-pixel
-    # blur to a 5184-pixel source and then downsampling would nearly erase it.
+
+
     steps = [transforms.Resize((image_size, image_size), antialias=True)]
     if perturbation is not None:
         steps.append(perturbation)

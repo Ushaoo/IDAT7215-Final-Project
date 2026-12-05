@@ -1,4 +1,4 @@
-"""Package measured metrics and slide figures from the two completed M4 runs."""
+
 import argparse
 import csv
 import hashlib
@@ -104,7 +104,7 @@ def package(source, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Package measured metrics and slide figures from the two completed M4 runs.')
     parser.add_argument("--source", type=Path, default=Path("m4_output"))
     parser.add_argument("--output", type=Path, default=Path("m4/results"))
     args = parser.parse_args()

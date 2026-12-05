@@ -1,4 +1,4 @@
-"""Download and verify only the fixed-split images needed by M5."""
+
 
 import argparse
 import csv
@@ -57,7 +57,7 @@ def fetch(row, root):
 
 
 def parse_args(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Download and verify only the fixed-split images needed by M5.')
     parser.add_argument("--split-csv", type=Path, default=Path("data/split.csv"))
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--subset", choices=("train", "val", "test", "all"), default="test")

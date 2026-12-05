@@ -1,4 +1,4 @@
-"""Validate out-of-fold predictions independently and regenerate the report figure."""
+
 
 import argparse
 from pathlib import Path
@@ -83,6 +83,6 @@ def main(root):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Validate out-of-fold predictions independently and regenerate the report figure.')
     parser.add_argument("output", type=Path)
     main(parser.parse_args().output)

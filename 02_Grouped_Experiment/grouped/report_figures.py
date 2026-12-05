@@ -1,4 +1,4 @@
-"""Render report figures from the archived grouped evaluation. No retraining is required."""
+
 
 import argparse
 import shutil
@@ -68,7 +68,7 @@ def setup():
 
 def title(fig, heading, subtitle):
     fig.suptitle(heading + "\n", x=0.02, ha="left", size=16, weight="bold")
-    # An independent figure-level title line gives the plotting layout room to reserve both lines.
+
     subtitle_y = 0.98 - 22 / (72 * fig.get_figheight())
     fig.text(0.02, subtitle_y, subtitle, va="top", size=9, color="#465b73")
 
@@ -158,7 +158,7 @@ def datasets(out, manifest):
         ("SMIS augmented", "smis", 1),
         ("Kaggle", "kaggle", 0),
     ]
-    # Data preparation calls the university laboratory source "smis".
+
     totals = [
         manifest[
             (manifest.source == source) & (manifest.augmented == augmented)
@@ -543,7 +543,7 @@ def stress_and_efficiency(out, results):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Render report figures from the archived grouped evaluation. No retraining is required.')
     parser.add_argument("--output", type=Path)
     parser.add_argument("--results", type=Path)
     args = parser.parse_args()

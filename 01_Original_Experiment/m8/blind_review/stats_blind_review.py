@@ -1,21 +1,21 @@
-# -*- coding: utf-8 -*-
-"""stats_blind_review.py — 盲评统计脚本（M8 任务③ 第二部分）
 
-三位评审填完各自的 reviewer_*.csv 后运行本脚本，产出：
-  results/blind_review_stats.csv   每模型定位成功率（+ 按预测对错分组）
-  results/agreement_stats.csv      三人一致性 / 两两一致率与 Cohen's kappa
-  results/per_image_votes.csv      每张热图的三人投票与多数结论
-  results/p13_localization_rate.png  PPT 第 13 页柱状图
 
-用法：
-  python stats_blind_review.py --sheets-dir sheets
-                               [--mapping sheets/_secret/blind_mapping.csv]
-                               [--out-dir results]
 
-统计口径（写进 PPT/报告时直接引用）：
-  定位成功率 localization rate = 评审判"是"的数量 /（"是"+"否"的数量），
-  NA（无法判断）不计入分母，但单独报告数量。
-"""
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import argparse
 import csv
 import sys
@@ -31,7 +31,7 @@ try:
 except ImportError:
     HAS_KAPPA = False
 
-# ---- 与数据卡片图一致的配色（模型配色提案，待 M6 全局确认）----
+
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"
 INK_2 = "#52514e"
@@ -48,9 +48,9 @@ REVIEWERS = ("M1", "M5", "M8")
 
 
 def load_mapping(path):
-    """Read the secret mapping. Requires blind_id + model; `correct` optional
-    (M5's private manifest has no `correct` column - all 80 panels were
-    classified correctly, so no per-image correct/wrong grouping is possible)."""
+
+
+
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         rows = list(reader)
@@ -69,7 +69,7 @@ def load_mapping(path):
 
 
 def parse_vote(value):
-    """1 -> 1, 0 -> 0, NA/空白 -> None（无法判断）"""
+
     value = (value or "").strip().upper()
     if value in ("1", "Y", "YES"):
         return 1
@@ -81,10 +81,10 @@ def parse_vote(value):
 
 
 def load_sheets(sheets_dir, mapping):
-    """Accepts both naming schemes:
-       reviewer_M1.csv  with column `covers`         (M8's original toolchain)
-       review_M1.csv    with column `covers_defect`  (M5's bundle)
-    """
+
+
+
+
     votes = {blind_id: {} for blind_id in mapping}
     paths = sorted(set(sheets_dir.glob("reviewer_*.csv")) | set(sheets_dir.glob("review_*.csv")))
     if not paths:
@@ -116,7 +116,7 @@ def rate(yes, no):
 
 
 def model_stats(votes, mapping):
-    """每模型定位成功率；有 correct 列时按预测对错分组。"""
+
     per_model = {}
     for blind_id, row in mapping.items():
         model = row["model"]
@@ -158,7 +158,7 @@ def model_stats(votes, mapping):
 
 
 def agreement_stats(votes):
-    """三人一致比例 + 两两一致率与 Cohen's kappa（只算双方都给了 0/1 的行）。"""
+
     all_equal = 0
     all_rated = 0
     pair_rows = {pair: [] for pair in ((0, 1), (0, 2), (1, 2))}
@@ -197,7 +197,7 @@ def agreement_stats(votes):
 
 
 def majority(votes, mapping):
-    """每张热图的多数结论：covered / not covered / no consensus / no ratings。"""
+
     rows = []
     for blind_id in sorted(mapping):
         row = mapping[blind_id]

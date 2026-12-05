@@ -1,4 +1,4 @@
-"""Paired frozen-backbone ablations, selected on validation groups."""
+
 
 import argparse
 import copy
@@ -102,8 +102,8 @@ def run(arch, cache, output):
                 )
                 weights = torch.ones(len(rows))
                 if arm == "balanced_global":
-                    # Equal domain mass, equal class mass per domain, equal groups per class.
-                    # Pool SMIS raw and augmented images of a class into a single group.
+
+
                     def stratum(r):
                         group = r["group"] if r["source"] == "kaggle" else "lab"
                         return r["source"], r["label"], group
@@ -149,7 +149,7 @@ def run(arch, cache, output):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Paired frozen-backbone ablations, selected on validation groups.')
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("architectures", nargs="+")

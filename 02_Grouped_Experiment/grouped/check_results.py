@@ -1,4 +1,4 @@
-"""Independently check the reference and corruption outputs against their manifests."""
+
 
 import argparse
 from pathlib import Path
@@ -80,7 +80,7 @@ def main(root, verify_only=False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Independently check the reference and corruption outputs against their manifests.')
     parser.add_argument("results", type=Path)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()

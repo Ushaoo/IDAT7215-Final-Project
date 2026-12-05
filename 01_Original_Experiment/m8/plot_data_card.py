@@ -1,21 +1,21 @@
-"""plot_data_card.py
-Generate the PPT page-5 "data card" figures for the IDAT7215 Topic 4 project.
 
-Reads the group's fixed split (data/split.csv, supplied by M2) and produces:
-    figures/p05_data_composition.png   overall + per-split class composition
-    figures/p05_split_ratio.png        train/val/test ratio donut
-    figures/p05_samples.png            sample image montage (4 per class)
 
-The montage downloads only the 8 needed images from the pinned AMdataset
-commit and verifies each file's SHA-256 against split.csv (the same
-integrity rule used by m4/fetch_data.py).
 
-Usage:
-    python plot_data_card.py [--split PATH] [--out-dir PATH]
 
-All numbers are computed from split.csv - nothing is hard-coded, so the
-figures regenerate automatically if M2 updates the split.
-"""
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import argparse
 import csv
 import hashlib
@@ -29,24 +29,24 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ---- design tokens (validated reference palette, light mode) ----
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"          # primary text
-INK_2 = "#52514e"        # secondary text
-MUTED = "#898781"        # axis text
-GRID = "#e1e0d9"         # hairline grid
-C_NONDEFECT = "#2a78d6"  # categorical slot 1 (blue)
-C_DEFECT = "#eb6834"     # categorical slot 2 (orange)
-RAMP = {"train": "#184f95", "val": "#3987e5", "test": "#86b6ef"}  # blue ramp, dark = large
 
-# Pinned commit used by M4's fetch_data.py (same byte-identical source).
+SURFACE = "#fcfcfb"
+INK = "#0b0b0b"
+INK_2 = "#52514e"
+MUTED = "#898781"
+GRID = "#e1e0d9"
+C_NONDEFECT = "#2a78d6"
+C_DEFECT = "#eb6834"
+RAMP = {"train": "#184f95", "val": "#3987e5", "test": "#86b6ef"}
+
+
 SOURCE = "https://raw.githubusercontent.com/mahsan2/AMdataset/52fe75dec70c1e8046493b4e3256f8f752a4d39d/dataset/"
 SPLIT_ORDER = ("train", "val", "test")
 SPLIT_NAMES = {"train": "Train", "val": "Validation", "test": "Test"}
 
 
 def load_split(path):
-    """Read data/split.csv and validate its schema."""
+
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         required = {"split", "path", "label", "class_name", "sha256"}
@@ -59,7 +59,7 @@ def load_split(path):
 
 
 def split_stats(rows):
-    """Return {split: {class_name: count}} plus per-class totals."""
+
     per_split = {name: Counter() for name in SPLIT_ORDER}
     per_class = Counter()
     for row in rows:
@@ -69,7 +69,7 @@ def split_stats(rows):
 
 
 def style_axes(ax, ylabel):
-    """Recessive axes: no top/right spines, hairline grid, muted ticks."""
+
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     ax.spines["left"].set_color("#c3c2b7")
@@ -86,7 +86,7 @@ def figure_composition(per_split, per_class, out_path):
     for ax in (ax1, ax2):
         ax.set_facecolor(SURFACE)
 
-    # Panel A: overall Dataset One composition (two bars, categories named on x).
+
     names = ("Non-defect", "Defect")
     values = [per_class["Non-defect"], per_class["Defect"]]
     colors = [C_NONDEFECT, C_DEFECT]
@@ -99,7 +99,7 @@ def figure_composition(per_split, per_class, out_path):
     ax1.set_ylim(0, 160)
     ax1.set_title("Dataset One composition", color=INK, fontsize=13, fontweight="bold")
 
-    # Panel B: per-split stacked bars (Defect bottom, Non-defect top).
+
     bottoms = [0, 0, 0]
     labels = [SPLIT_NAMES[s] for s in SPLIT_ORDER]
     series = (("Non-defect", C_NONDEFECT), ("Defect", C_DEFECT))
@@ -138,7 +138,7 @@ def figure_ratio(per_split, total, out_path):
         wedgeprops=dict(width=0.42, edgecolor=SURFACE, linewidth=2),
         autopct=lambda p: "%.1f%%" % p, pctdistance=0.79,
     )
-    # Label color by segment luminance: dark fills get white, the light step gets ink.
+
     for autotext, split_name in zip(autotexts, SPLIT_ORDER):
         autotext.set_color("#ffffff" if split_name != "test" else INK)
         autotext.set_fontsize(12)
@@ -160,7 +160,7 @@ def sha256_bytes(data):
 
 
 def download_verified(relative, expected_sha, cache_dir):
-    """Fetch one image and refuse to use it if the bytes don't match split.csv."""
+
     cache_dir.mkdir(parents=True, exist_ok=True)
     dest = cache_dir / relative.replace("/", "__")
     if dest.exists() and sha256_bytes(dest.read_bytes()) == expected_sha:
@@ -175,7 +175,7 @@ def download_verified(relative, expected_sha, cache_dir):
 
 
 def pick_samples(rows, per_class=4):
-    """4 evenly spaced train images per class (deterministic, byte-verified)."""
+
     by_class = defaultdict(list)
     for row in rows:
         if row["split"] == "train":
@@ -195,7 +195,7 @@ def figure_samples(samples, cache_dir, out_path):
         for class_name, row in samples:
             path = download_verified(row["path"], row["sha256"].lower(), cache_dir)
             prepared.append((class_name, path, row["path"].split("/")[-1]))
-    except Exception as exc:  # network / checksum problems: skip montage, keep the rest
+    except Exception as exc:
         print("WARNING: sample montage skipped (%s)" % exc)
         return False
 
