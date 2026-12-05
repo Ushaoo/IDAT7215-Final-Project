@@ -1,0 +1,9 @@
+torch==2.7.1
+torchvision==0.22.1
+numpy>=1.26,<3
+pandas>=2,<4
+Pillow>=10,<13
+matplotlib==3.10.7
+scikit-learn>=1.5,<2
+pytest>=7
+certifi>=2025.1.31
